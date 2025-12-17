@@ -1,19 +1,63 @@
 // Problem 1: Inheritance and Polymorphism - Media Player
 // Implement your MediaItem, Song, Podcast, and Audiobook classes below
 class MediaItem {
+    constructor(title, duration){
+        this.title = title
+        this.duration = duration
+    }
+    play(){
+        return `Playing: ${this.title}`
+    }
+    
+  getFormattedDuration() {
+    const minutes = Math.floor(this.duration / 60);
+    const seconds = this.duration % 60;
 
+    const formattedMinutes = String(minutes).padStart( "0");
+    const formattedSeconds = String(seconds).padStart(2, "0");
+
+    return `${formattedMinutes}:${formattedSeconds}`;
+  }
+}
+// const mymedia = new MediaItem("kdjf", 3600)
+// console.log(mymedia.play())
+// console.log(mymedia.getFormattedDuration())
+
+class Song extends MediaItem{
+    constructor(title, duration, artist){
+        super (title, duration)
+        this.artist = artist
+    }
+    play(){
+        return `${super.play()} by ${this.artist}`
+    }
+    getFormattedDuration(){
+        return `${super.getFormattedDuration()}`
+    }
+}
+class Podcast extends MediaItem{
+    constructor(title, duration, host, episodeNumber){
+        super(title, duration)
+        this.host = host
+        this.episodeNumber = episodeNumber
+    }
+    play(){
+        return `${super.play()} with host ${this.host}, Episode ${this.episodeNumber}`
+    }
 }
 
-class Song {
-
-}
-
-class Podcast {
-
-}
-
-class Audiobook {
-
+class Audiobook extends MediaItem{
+    constructor(title, duration, author, narrator){
+        super(title, duration)
+        this.author = author
+        this.narrator = narrator
+    }
+    play(){
+        return `${super.play()} by ${this.author}, narrated by ${this.narrator}`
+    }
+    getFormattedDuration(){
+        return `${super.getFormattedDuration()}`
+    }
 }
 
 const test = () => {
