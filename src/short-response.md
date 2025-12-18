@@ -15,12 +15,17 @@ For example, a `Song` and a `MediaItem` have an inheritance relationship because
 
 ### Response 1
 
-1. Your response...
-2. Your response...
-3. Your response...
-4. Your response...
-5. Your response...
-6. Your response...
+1. It's an **composition** relationship because a `car` has an `engine`. They don't inherit from each other. 
+
+2.  It's an **inheritance** relationship because a `Dog` is an `animal` and all animal can share some similar instance with each other. 
+
+3. It's an **composition** relationship because a `classroom` has many `student`. They don't inherit from each other. 
+
+4.  It's an **inheritance** relationship because a `rectangle` is a `shape` and they can share similar instance with each other. 
+
+5. It's an **composition** relationship because a `computer` has a `CPU`. They don't inherit from each other. 
+
+6.  It's an **inheritance** relationship because a `manager` is an `employee` and they can share similar instance with each other. 
 
 ---
 
@@ -32,8 +37,10 @@ In your own words, explain what polymorphism means and why it is useful. Use the
 
 ### Response 2
 
-Your response...
 
+**Polymorphism** allows the user to use the same method name, and each class can give that method its own behavior.
+
+- In the `MediaItem` super class, we used `play()` instance some many times for each one of the subclasses but each time it invoke different messages. 
 ---
 
 ## Question 3
@@ -46,6 +53,30 @@ b) Give an example of when you would want to use a static property or method ins
 
 ### Response 3
 
-a) Your response...
+a) - An instance preperty is shared by the object to each instance. 
+- It also can be more than one copy of it, becuase they do not share the same name. 
 
-b) Your response...
+- A static preperty belongs to the class itself not the instance object.
+- The whole class share that static property together. 
+
+
+b) We want to use static property when we want to count across all instances. 
+- Method doesn't need `this`
+For example: 
+```js
+class Person {
+    static student = "Human";  // Static property
+    
+    constructor(name, grade, age) {
+        this.name = name;
+        this.grade = grade;
+        this.age = age
+    }
+}
+
+const person1 = new Person("Joy");
+const person2 = new Person("Kely");
+
+Person.student // We get back "Human" becasue this belongs to the class. 
+
+```
